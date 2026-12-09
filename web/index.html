@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soccer / Session notebook</title><link rel="stylesheet" href="/style.css">
+<main><header><p class="eyebrow">Mohamed Barakat / Three seasons of varsity soccer</p><h1>Same drill. Different day.</h1><p>Record where the shot came from, keep the session, and compare like with like.</p></header>
+<div class="toolbar"><label>Records <select id="source"><option value="demo">Demonstration sessions</option><option value="personal">My records</option></select></label><a class="button" id="export" href="/api/export?source=demo">Export CSV</a></div>
+<p id="sourceNotice" class="notice"></p><div class="cards" id="cards"></div>
+<div class="grid"><section class="panel"><h2>Tap the starting position</h2><p class="muted">Half pitch: 68 × 52 m. Goal centre is at the top. Coordinates and distance are stored together.</p>
+<svg id="pitch" viewBox="0 0 680 520" role="img" aria-label="Half pitch. Tap a shot location." style="width:100%;background:#326b53;border-radius:7px;touch-action:manipulation">
+<rect x="5" y="5" width="670" height="510" fill="none" stroke="#d9e6d7" stroke-width="2"/><path d="M138 5V165H542V5M248 5V55H432V5M303 5V0H377V5" fill="none" stroke="#d9e6d7" stroke-width="2"/><path d="M250 165Q340 255 430 165" fill="none" stroke="#d9e6d7" stroke-width="2"/><circle cx="340" cy="110" r="3" fill="white"/><g id="shotMarks"></g><circle id="position" cx="340" cy="120" r="9" fill="#e5ed9f" stroke="#17343c" stroke-width="2"/></svg>
+<p><label for="distance">Distance from goal centre (metres)</label><input id="distance" type="number" min=".1" max="65" step=".1" value="12"></p>
+<p id="positionNote" class="muted">Selected position: 12 metres straight out.</p></section>
+<section class="panel"><h2>Record the attempt</h2><form id="shotForm"><p><label for="session">Session date</label><input id="session" type="date" required></p>
+<p><label for="drill">Drill</label><select id="drill"><option value="standard">Stationary shot</option><option value="first-touch">First-touch shot</option><option value="pressured">Pressured shot</option></select></p>
+<p><label for="foot">Foot</label><select id="foot"><option value="dominant">Dominant</option><option value="weak">Weak</option></select></p>
+<p><label for="outcome">Outcome</label><select id="outcome"><option value="1">On target</option><option value="0">Off target</option></select></p>
+<button id="saveShot">Save shot</button><p id="message" role="status" aria-live="polite"></p></form><p class="muted">On target means it would enter the goal. Keep the goal, shooting angle and drill conditions consistent. Records are stored locally on this computer.</p></section></div>
+<section class="panel"><h2>Compare matched practice</h2><div class="toolbar"><label>Earlier session <select id="sessionA"></select></label><label>Later session <select id="sessionB"></select></label></div>
+<p id="comparisonNote" class="muted"></p><div id="comparison"></div></section>
+<section class="panel"><h2>Keep counts beside percentages</h2><div id="summary"></div><p class="muted">Intervals show uncertainty from the number of attempts. Different drills, foot choices or distance bins are not pooled in the comparison. A change in rate alone does not prove a training effect.</p></section>
+<footer>My own practice questions, with clearly labelled demonstration data.</footer></main><script src="/app.js"></script></html>

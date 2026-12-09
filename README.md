@@ -1,32 +1,46 @@
-# Soccer Shot Tracker
+# Same Drill. Different Day.
 
-I played three seasons of varsity soccer and wanted to build something around a question I’d actually ask during practice. How much does my on-target rate change as I move farther from goal or switch to my weak foot?
+I played three seasons of varsity soccer. I wanted a tracker that could answer a practical question: when I repeat the same drill, how do distance, foot choice and the number of attempts change what I can conclude?
 
-The tracker saves one row per shot. It groups shots by distance and foot, then shows the on-target rate and the number of attempts. I want the counts there because 2 out of 2 tells a different story from 20 out of 20.
+The tracker keeps session dates and drill labels. A phone-friendly pitch records the starting position, and the comparison view matches sessions by drill, foot and distance band. Counts and 95% Wilson intervals stay beside each percentage.
 
-## Example chart
+## Open the practice desk
 
-![A chart from simulated soccer shots showing on-target counts by foot and distance](assets/example-chart.png)
+With Python 3.12:
 
-The repository starts with **simulated practice data**. In the example, the weak foot went from 7 of 10 on target at 8 metres to 3 of 10 at 16 metres. That shows how I’ll read the chart once I have my own sessions recorded.
+```bash
+python server.py
+```
 
-## Try it
+Open http://127.0.0.1:8767. The desk itself uses the Python standard library.
 
-With Python 3.12 and an active virtual environment, install Matplotlib and generate the example chart.
+The initial view contains two clearly labelled simulated sessions. Switch to **My records** before saving your own attempts. Personal records are saved locally in instance/shots.csv and excluded from Git. Demonstration attempts never enter that file.
+
+1. Choose a session date, drill and foot.
+2. Tap the starting position, or type a distance.
+3. Record on target or off target.
+4. Repeat the drill on another date and compare matched groups.
+5. Export the records CSV.
+
+A session is identified by its date and drill. For multiple distinct drills on one day, use distinct drill labels in a CSV or the API.
+
+## Keep the command-line workflow
 
 ```bash
 python -m pip install -r requirements.txt
-python shots.py chart data/example_shots.csv
-```
-
-## Record a practice
-
-Take the same number of shots with each foot at 8, 12, and 16 metres. Use the same goal and shooting angle across the drill. Count a shot as on target if it would go into the goal. Use `1` for on target and `0` for off target.
-
-```bash
 python shots.py add data/my_shots.csv --distance 12 --foot weak --on-target 1
-python shots.py add data/my_shots.csv --distance 12 --foot dominant --on-target 0
-python shots.py chart data/my_shots.csv
+python shots.py chart data/my_shots.csv --session 2026-12-09
+python -m unittest -v
 ```
 
-The `add` command uses today’s date by default. For an earlier session, pass `--session YYYY-MM-DD`. You can also keep the same four columns in a spreadsheet and export a CSV. The chart and summary tell me where to look first. Repeating the same drill on different days will help me see whether a pattern holds.
+The original four-column CSV format remains readable. New records add drill and optional pitch coordinates, and existing files migrate without losing their earlier rows. A chart without a session or drill filter explicitly pools them.
+
+![First simulated session, with shot counts and uncertainty intervals](assets/example-chart.png)
+
+## How I interpret it
+
+A perfect 2/2 session has much more uncertainty than 20/20. The intervals describe sampling uncertainty in the recorded attempts, not a player's true ability. Matched groups reduce obvious differences in drill mix; they do not establish that practice caused an improvement.
+
+The pitch is a simplified 68 × 52 metre half field. Distances use goal-centre geometry, not a calibrated camera. Browser records are local to the computer running the server; the app is a personal tool, not an authenticated team platform.
+
+[Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.

@@ -1,0 +1,1 @@
+The two sessions in example_shots.csv are simulated fixtures. The first retains the original six groups of ten attempts. A second simulated date makes the matched-session view demonstrable. Neither session is Mohamed's observed practice data. Personal records belong in an ignored local file.
