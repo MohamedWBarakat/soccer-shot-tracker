@@ -1,4 +1,6 @@
-# Same Drill. Different Day.
+# Soccer Shot Tracker
+
+[![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
 
 I played three seasons of varsity soccer. I wanted a tracker that could answer a practical question: when I repeat the same drill, how do distance, foot choice and the number of attempts change what I can conclude?
 
@@ -44,3 +46,5 @@ A perfect 2/2 session has much more uncertainty than 20/20. The intervals descri
 The pitch is a simplified 68 × 52 metre half field. Distances use goal-centre geometry, not a calibrated camera. Browser records are local to the computer running the server; the app is a personal tool, not an authenticated team platform.
 
 [Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.
+
+[Verification record](docs/VERIFICATION.md)
