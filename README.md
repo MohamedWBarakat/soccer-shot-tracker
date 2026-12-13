@@ -1,4 +1,4 @@
-# Soccer Shot Tracker
+# Did the Practice Actually Help?
 
 [![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
 
