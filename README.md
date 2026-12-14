@@ -1,5 +1,7 @@
 # Did the Practice Actually Help?
 
+Student learning project inspired by my soccer experience, developed with assistance. I’m continuing to review the implementation while learning and applying session tracking, data comparison and uncertainty estimates.
+
 [![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
 
 I played three seasons of varsity soccer. I wanted a tracker that could answer a practical question: when I repeat the same drill, how do distance, foot choice and the number of attempts change what I can conclude?
