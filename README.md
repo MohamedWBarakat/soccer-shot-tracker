@@ -1,6 +1,8 @@
 # Did the Practice Actually Help?
 
-Student learning project inspired by my soccer experience, developed with help from AI coding agents. I’m continuing to review the implementation while learning and applying session tracking, data comparison and uncertainty estimates.
+Student learning project inspired by my soccer experience.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
 
@@ -47,6 +49,6 @@ A perfect 2/2 session has much more uncertainty than 20/20. The intervals descri
 
 The pitch is a simplified 68 × 52 metre half field. Distances use goal-centre geometry, not a calibrated camera. Browser records are local to the computer running the server; the app is a personal tool, not an authenticated team platform.
 
-[Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.
+[Code walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
