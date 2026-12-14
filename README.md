@@ -1,6 +1,6 @@
 # Did the Practice Actually Help?
 
-Student learning project inspired by my soccer experience, developed with assistance. I’m continuing to review the implementation while learning and applying session tracking, data comparison and uncertainty estimates.
+Student learning project inspired by my soccer experience, developed with help from AI coding agents. I’m continuing to review the implementation while learning and applying session tracking, data comparison and uncertainty estimates.
 
 [![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
 
