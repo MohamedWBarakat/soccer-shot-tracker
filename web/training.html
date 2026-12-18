@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between sessions | Mohamed Barakat</title><style>
+*{box-sizing:border-box}body{margin:0;color:#152939;background:#f2f5f7;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums;--ink:#195939}main{max-width:1120px;padding:38px 24px;margin:auto}header{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #cbd5dc;padding-bottom:17px}h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.042em;margin:22px 0 8px;line-height:1.08}p{max-width:840px;margin:10px 0 20px;color:#435869}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 14px}section,.box{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:14px 0;min-width:0;overflow:auto}.grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));margin:25px 0 12px}.stats div{background:var(--ink);color:white;border-radius:12px;padding:16px 19px}.stats b{display:block;font-size:30px;letter-spacing:-1px}.stats small{color:white;opacity:.95}small,footer{color:#465c6d;font-size:13px}button,select,input{font:inherit;border:1px solid #bacad3;padding:9px 12px;border-radius:8px;background:white;color:inherit;max-width:100%;margin:4px 0}button{background:var(--ink);color:white;cursor:pointer;border:none;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #e3e9eb;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#edf3f5}svg{width:100%;max-height:390px}.bar{display:grid;grid-template-columns:115px 1fr 80px;align-items:center;gap:10px;font-size:14px;margin:10px 0}.bar i{display:block;height:14px;background:var(--ink);border-radius:2px 5px 5px 2px}.bar strong{text-align:right}a{color:var(--ink)}footer{padding:16px 0}label{font-weight:600}button:hover{filter:brightness(1.16)}@media(max-width:650px){main{padding:22px 14px}section{padding:15px}.grid{gap:0}.bar{grid-template-columns:90px 1fr 65px}.stats{grid-template-columns:1fr 1fr;gap:7px}.stats b{font-size:23px}.stats div{padding:12px}}
+</style><main><header><span>Centre back / Training log</span><span>Mohamed Barakat</span></header><h1>Between sessions</h1><p>Tap the pitch to log an action. Track tackles, aerial duels, interceptions, passes and shots for each player. The sample sessions are simulated.</p><div class="stats" id="stats"></div>
+<style>#field{background:#236044;border-radius:10px;touch-action:manipulation;cursor:crosshair}#zones{pointer-events:none}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#hint{border-left:4px solid #307a58;padding:12px;background:#eef6f0}#save{background:#1a583d}</style>
+<div class="toolbar"><label>Player <select id="player"><option value="">Demo · Centre back</option></select></label><input id="name" maxlength="30" placeholder="Player nickname" aria-label="Player nickname"><button id="add">Add player</button></div>
+<div class="grid"><section><h2>Action zones</h2><svg id="field" viewBox="0 0 500 350" aria-label="Pitch divided into nine zones"><g id="zones"></g><path fill="none" stroke="white" stroke-width="2" d="M8 8H492V342H8Z M250 8V342 M8 83H91V267H8 M492 83H409V267H492 M8 133H38V217H8 M492 133H462V217H492"/><circle cx="250" cy="175" r="44" fill="none" stroke="white" stroke-width="2"/><g id="dots"></g><circle id="cursor" r="10" fill="none" stroke="#ffde80" stroke-width="4" cx="80" cy="175"/></svg><small>Own goal on left · Gold ring marks entry · Brighter zones have more attempts</small><div id="zoneStats"></div></section>
+<section><h2>Session log</h2><label>Action <select id="act"></select></label><p><label>Date <input type="date" id="date"></label></p><label>Outcome <select id="result"><option value="1">Successful / on target</option><option value="0">Unsuccessful / off target</option></select></label><p><button id="save">Log action</button> <button id="undo">Undo last entry</button></p><div id="hint"></div><p id="notice" role="status"></p></section></div>
+<section><h2>Progress by day</h2><div id="trend"></div><p>Compare similar situations. Differences in teammates, pressure and drill difficulty can affect the percentages.</p><button id="export">Download player data</button> <button id="remove">Remove player</button></section>
+<footer>Use a nickname. Personal entries stay in this browser. Download a copy before clearing browser data.</footer></main><script>
+const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('en-CA',{maximumFractionDigits:2});
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function cards(a){el('stats').innerHTML=a.map(([x,y])=>'<div><small>'+esc(x)+'</small><b>'+esc(y)+'</b></div>').join('')}
+function table(id,h,r){el(id).innerHTML='<table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function bars(id,rows,max=Math.max(...rows.map(r=>r[1]))){el(id).innerHTML=rows.map(([x,y])=>'<div class="bar"><span>'+esc(x)+'</span><i style="width:'+100*y/(max||1)+'%"></i><strong>'+fmt(y)+'</strong></div>').join('')}
+const D={};
+
+const drills={'Tackle':'Repeat 1v1 channel defending. Stay side-on and delay the challenge.','Aerial duel':'Practise tracking the flight and finding the landing zone with a partner.','Interception':'Use a 3v2 passing drill. Scan both shoulders before stepping in.','Pass':'Practise receiving on the half-turn and passing through a narrow gate.','Shot':'Repeat shots from one zone with the same foot.'};
+const demo=Array.from({length:160},(_,i)=>({action:Object.keys(drills)[i%5],date:'2026-10-'+[10,14,18,22][Math.floor(i/40)],x:18+(i*47)%((i%5===4)?463:245),y:15+(i*83)%320,ok:(i*29%17)>5?1:0}));
+const key='practice-log-v1';
+let profiles=JSON.parse(localStorage.getItem(key)||'[]'),pos={x:80,y:175};
+for(const a of Object.keys(drills))el('act').add(new Option(a,a));
+el('date').value=new Date().toLocaleDateString('sv-SE');
+function choose(i){el('player').length=1;profiles.forEach((p,j)=>el('player').add(new Option(p.name,String(j))));el('player').value=i;render()}
+function current(){return profiles[el('player').value]}
+function persist(){localStorage.setItem(key,JSON.stringify(profiles))}
+function render(){
+ let user=current(),all=user?user.rows:demo,action=el('act').value,rows=all.filter(r=>r.action===action);
+ const grouped={};for(const r of rows)(grouped[r.date]??=[]).push(r);
+ const hit=a=>a.reduce((s,r)=>s+r.ok,0),pct=a=>a.length?Math.round(100*hit(a)/a.length)+'%':'—';
+ cards([['Sessions',Object.keys(grouped).length],[action+' attempts',rows.length],['Successful',hit(rows)],['Success rate',pct(rows)]]);
+ for(const id of ['save','undo','remove'])el(id).disabled=!user;
+ el('undo').disabled=!user||!all.length;el('notice').textContent=user?'Undo removes the most recent action for this player across all types.':'Add a player to start your own log.';
+ const points=Array.from({length:9},()=>[]);
+ rows.forEach(r=>points[Math.floor(r.x*3/500)+3*Math.floor(r.y*3/350)].push(r));
+ let max=Math.max(1,...points.map(a=>a.length));
+ el('zones').innerHTML=points.map((a,i)=>'<rect x="'+i%3*500/3+'" y="'+Math.floor(i/3)*350/3+'" width="166.67" height="116.67" fill="#c9ff81" opacity="'+.52*a.length/max+'"/>').join('');
+ el('dots').innerHTML=rows.map(r=>'<circle cx="'+r.x+'" cy="'+r.y+'" r="5" fill="'+(r.ok?'#f0ffb8':'#ff9568')+'" stroke="#16382c"/>').join('');
+ table('zoneStats',['Third','Attempts','Success'],['Defensive','Middle','Attacking'].map((t,i)=>{let a=points.filter((_,j)=>j%3===i).flat();return [t,a.length,pct(a)]}));
+ table('trend',['Date',action+' attempts','Successful','Rate'],Object.keys(grouped).sort().map(d=>[d,grouped[d].length,hit(grouped[d]),pct(grouped[d])]));
+ let groups=Object.keys(drills).map(a=>[a,all.filter(r=>r.action===a)]).filter(([,a])=>a.length>=8).sort((a,b)=>hit(a[1])/a[1].length-hit(b[1])/b[1].length);
+ el('hint').textContent=groups.length?'Practice idea · '+groups[0][0]+' ('+pct(groups[0][1])+'). '+drills[groups[0][0]]+' Based on the lowest rate with 8+ attempts.':'Record 8 attempts in one action to get a practice idea.'
+}
+el('field').onclick=e=>{const f=el('field'),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(f.getScreenCTM().inverse());pos={x:Math.max(1,Math.min(499,Math.round(q.x))),y:Math.max(1,Math.min(349,Math.round(q.y)))};el('cursor').setAttribute('cx',pos.x);el('cursor').setAttribute('cy',pos.y)};
+el('add').onclick=()=>{let name=el('name').value.trim();if(!name||profiles.some(p=>p.name===name)){el('notice').textContent='Choose a unique nickname.';return}profiles.push({name,rows:[]});persist();choose(String(profiles.length-1));el('name').value=''};
+el('player').onchange=el('act').onchange=render;
+el('save').onclick=()=>{if(current()&&el('date').value){current().rows.push({...pos,date:el('date').value,action:el('act').value,ok:+el('result').value});persist();render()}};
+el('undo').onclick=()=>{if(current()){current().rows.pop();persist();render()}};
+el('remove').onclick=()=>{if(current()&&confirm('Delete this player and their local log?')){profiles.splice(+el('player').value,1);persist();choose('')}};
+el('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(current()||{name:'Simulated',rows:demo},null,2)],{type:'application/json'}));a.download='training-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+choose('')
+
+</script></html>

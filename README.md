@@ -1,10 +1,18 @@
-# Did the Practice Actually Help?
+# Soccer shot tracker
 
-Student learning project inspired by my soccer experience.
+As a centre back, I wanted to track what happened before a shot. The training log records tackles, aerial duels, interceptions, passes and shots. Select an action, tap the pitch and compare daily results.
 
-I used AI assistance when I ran into problems or gaps in my knowledge.
+[Download the interactive demo](https://github.com/dw733/soccer-shot-tracker/raw/refs/heads/main/web/training.html) · Open the saved HTML file in a browser.
+
+![Soccer shot tracker interactive preview](preview.png)
+
+Add a nickname to leave the simulated example. The log stores personal entries in your browser, separate from the Python shot tracker’s CSV. You can undo the latest entry and download a JSON copy. Practice suggestions use the lowest success rate with at least eight attempts. Different actions can have very different difficulty levels.
+
+[Mobile view](mobile.png) · [Browser training log](web/training.html)
 
 [![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
+
+## Shot-by-shot comparison
 
 I played three seasons of varsity soccer. I wanted a tracker that could answer a practical question: when I repeat the same drill, how do distance, foot choice and the number of attempts change what I can conclude?
 
@@ -52,3 +60,5 @@ The pitch is a simplified 68 × 52 metre half field. Distances use goal-centre g
 [Code walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
+
+Independent project. AI assistance used for development and documentation.

@@ -4,7 +4,7 @@ const pct=v=>(v*100).toFixed(1)+'%';
 let data=null,position={x_m:0,y_m:12};
 $('#session').value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function table(id,headers,rows){$(id).innerHTML='<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+E(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
-function compare(){const a=$('#sessionA').value,b=$('#sessionB').value;const rows=[];
+function compare(){let a=$('#sessionA').value,b=$('#sessionB').value;if(a>b){[a,b]=[b,a];$('#sessionA').value=a;$('#sessionB').value=b;}const rows=[];
  for(const left of data.groups.filter(r=>r.session===a)){const right=data.groups.find(r=>r.session===b&&r.drill===left.drill&&r.foot===left.foot&&r.distance_band===left.distance_band);if(right)rows.push([left.drill,left.foot,left.distance_band,left.hits+'/'+left.attempts+' · '+pct(left.rate),right.hits+'/'+right.attempts+' · '+pct(right.rate),((right.rate-left.rate)*100).toFixed(1)+' pp',pct(left.lower)+'–'+pct(left.upper),pct(right.lower)+'–'+pct(right.upper)]);}
  $('#comparisonNote').textContent=!a||!b||a===b?'Choose two different sessions to compare matched groups.':rows.length+' matched groups. Unmatched drills are omitted; the interval columns show how uncertain each rate is.';
  table('#comparison',['Drill','Foot','Distance','Earlier','Later','Change','Earlier 95% interval','Later 95% interval'],a!==b?rows:[]);}
