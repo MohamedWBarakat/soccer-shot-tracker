@@ -2,11 +2,11 @@
 
 As a centre back, I wanted to track what happened before a shot. The training log records tackles, aerial duels, interceptions, passes and shots. Select an action, tap the pitch and compare daily results.
 
-[Download the interactive demo](https://github.com/dw733/soccer-shot-tracker/raw/refs/heads/main/web/training.html) · Open the saved HTML file in a browser.
+[**Try the training log**](https://dw733.github.io/applied-data-science-portfolio/soccer.html) · [Download HTML](https://github.com/dw733/soccer-shot-tracker/raw/refs/heads/main/web/training.html)
 
 ![Soccer shot tracker interactive preview](preview.png)
 
-Add a nickname to leave the simulated example. The log stores personal entries in your browser, separate from the Python shot tracker’s CSV. You can undo the latest entry and download a JSON copy. Practice suggestions use the lowest success rate with at least eight attempts. Different actions can have very different difficulty levels.
+Add a nickname to leave the simulated example. The log stores personal entries in your browser, separate from the Python shot tracker’s CSV. Use a tap or the arrow keys to choose a spot. You can undo the latest entry and export a JSON file. Importing it on another device creates a separate player and keeps existing records. Practice suggestions use the lowest success rate with at least eight attempts. Different actions can have very different difficulty levels.
 
 [Mobile view](mobile.png) · [Browser training log](web/training.html)
 
