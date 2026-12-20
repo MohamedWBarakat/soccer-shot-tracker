@@ -1,4 +1,4 @@
-# Soccer shot tracker
+# Centre-back training log and shot tracker
 
 As a centre back, I wanted to track what happened before a shot. The training log records tackles, aerial duels, interceptions, passes and shots. Select an action, tap the pitch and compare daily results.
 
@@ -57,8 +57,6 @@ A perfect 2/2 session has much more uncertainty than 20/20. The intervals descri
 
 The pitch is a simplified 68 × 52 metre half field. Distances use goal-centre geometry, not a calibrated camera. Browser records are local to the computer running the server; the app is a personal tool, not an authenticated team platform.
 
-[Code walkthrough](docs/INTERVIEW_GUIDE.md).
-
 [Verification record](docs/VERIFICATION.md)
 
-Independent project. AI assistance used for development and documentation.
+Independent project.
