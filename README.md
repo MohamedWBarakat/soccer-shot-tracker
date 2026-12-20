@@ -2,7 +2,7 @@
 
 As a centre back, I wanted to track what happened before a shot. The training log records tackles, aerial duels, interceptions, passes and shots. Select an action, tap the pitch and compare daily results.
 
-[**Try the training log**](https://dw733.github.io/applied-data-science-portfolio/soccer.html) · [Download HTML](https://github.com/dw733/soccer-shot-tracker/raw/refs/heads/main/web/training.html)
+[**Try the training log**](https://mohamedwbarakat.github.io/applied-data-science-portfolio/soccer.html) · [Download HTML](https://github.com/MohamedWBarakat/soccer-shot-tracker/raw/refs/heads/main/web/training.html)
 
 ![Soccer shot tracker interactive preview](preview.png)
 
@@ -10,7 +10,7 @@ Add a nickname to leave the simulated example. The log stores personal entries i
 
 [Mobile view](mobile.png) · [Browser training log](web/training.html)
 
-[![Project checks](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/soccer-shot-tracker/actions/workflows/tests.yml)
+[![Project checks](https://github.com/MohamedWBarakat/soccer-shot-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/MohamedWBarakat/soccer-shot-tracker/actions/workflows/tests.yml)
 
 ## Shot-by-shot comparison
 
